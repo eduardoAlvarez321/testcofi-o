@@ -12,7 +12,7 @@ namespace NOM.WA.DATOSEMPLEADOE.FE
 {
     public partial class Colaborador : System.Web.UI.Page
     {
-        private static readonly string apiUrl = "http://localhost:5000/api/colaborador/getall";
+        private static readonly string apiUrl = "http://192.168.3.100:9091/api/colaborador/getall";
         protected void Page_Load(object sender, EventArgs e)
         {
             if (!IsPostBack)
@@ -29,7 +29,7 @@ namespace NOM.WA.DATOSEMPLEADOE.FE
             gvColaboradores.DataBind();
         }
 
-        private async Task<List<Colaborador>> ObtenerColaboradoresDesdeAPI()
+        private async Task<List<trabajador>> ObtenerColaboradoresDesdeAPI()
         {
             using (HttpClient client = new HttpClient())
             {
@@ -37,14 +37,14 @@ namespace NOM.WA.DATOSEMPLEADOE.FE
                 if (response.IsSuccessStatusCode)
                 {
                     string json = await response.Content.ReadAsStringAsync(); // Obtener JSON como string
-                    return JsonConvert.DeserializeObject<List<Colaborador>>(json);
+                    return JsonConvert.DeserializeObject<List<trabajador>>(json);
                 }
-                return new List<Colaborador>(); // Devuelve una lista vacía si hay error
+                return new List<trabajador>(); // Devuelve una lista vacía si hay error
             }
         }
     }
 
-    public class Colaboradores
+    public class trabajador
     {
         public int ID { get; set; }
         public string Nombre { get; set; }

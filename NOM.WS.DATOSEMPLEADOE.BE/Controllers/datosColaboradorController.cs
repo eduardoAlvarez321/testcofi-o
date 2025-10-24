@@ -12,7 +12,7 @@ namespace NOM.WS.DATOSEMPLEADOE.BE.Controllers
         // GET api/<controller>/5
         [HttpGet]
         [Route("api/colaborador/getall")]
-        public IHttpActionResult Get(int id)
+        public IHttpActionResult Get()
         {
             var colaboradores = new List<Colaborador>
             {
